@@ -1,15 +1,31 @@
 @import "tailwindcss";
 
+@theme {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --radius-lg: 5px;
+  --radius-md: 4px;
+}
+
 @layer base {
   :root {
     color-scheme: dark;
+    --color-zinc-950: #191b1e;
+    --color-zinc-900: #222529;
+    --color-zinc-800: #35383d;
+    --color-zinc-700: #484c52;
+    --color-zinc-500: #a0a6af;
+    --color-zinc-400: #b3b9c1;
+    --color-sky-300: #a1d4ff;
+    --color-sky-400: #86c6fc;
+    --color-sky-500: #72b8f2;
   }
 
   /* Crisp Light Theme token remap for Tailwind CSS v4 */
   html.light {
     color-scheme: light;
-    --color-zinc-950: #f3f6fb;
-    --color-zinc-900: #ffffff;
+    --color-zinc-950: #ffffff;
+    --color-zinc-900: #f5f6f8;
     --color-zinc-800: #e2e8f0;
     --color-zinc-700: #cbd5e1;
     --color-zinc-600: #94a3b8;
@@ -21,19 +37,19 @@
     --color-zinc-50: #020617;
 
     /* High-contrast semantic accents for light surfaces */
-    --color-sky-300: #0284c7;
+    --color-sky-300: #0966ae;
     --color-sky-400: #0369a1;
-    --color-sky-500: #0284c7;
+    --color-sky-500: #0966ae;
     --color-sky-950: #e0f2fe;
     --color-cyan-400: #0891b2;
     --color-indigo-300: #4f46e5;
     --color-indigo-400: #4338ca;
-    --color-emerald-300: #059669;
+    --color-emerald-300: #047857;
     --color-emerald-400: #047857;
     --color-amber-200: #92400e;
     --color-amber-300: #b45309;
-    --color-amber-400: #d97706;
-    --color-rose-300: #e11d48;
+    --color-amber-400: #995004;
+    --color-rose-300: #b42341;
     --color-rose-400: #be123c;
   }
 
@@ -65,18 +81,44 @@
   }
 }
 
-/* Custom sleek scrollbars */
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-100 cursor-pointer;
+  }
+
+  .btn:hover:enabled {
+    @apply bg-zinc-800;
+  }
+
+  .btn-primary {
+    @apply border-transparent bg-sky-500 text-zinc-950;
+  }
+
+  .btn-primary:hover:enabled {
+    @apply bg-sky-400;
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+  }
 }
-::-webkit-scrollbar-track {
-  background: transparent;
+
+button:disabled {
+  cursor: default;
 }
-::-webkit-scrollbar-thumb {
-  background: rgba(113, 113, 122, 0.35);
-  border-radius: 9999px;
+
+:focus-visible, input.sr-only:focus-visible + * {
+  outline: 2px solid var(--color-sky-400);
+  outline-offset: 2px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(161, 161, 170, 0.55);
+
+summary {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
 }

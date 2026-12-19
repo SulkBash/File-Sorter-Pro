@@ -1,6 +1,6 @@
 [package]
 name = "file-sorter-pro"
-version = "2.0.0"
+version = "2.1.0"
 description = "Automated intelligent file organization engine for Windows"
 authors = ["Kevin"]
 edition = "2021"

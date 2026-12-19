@@ -3,14 +3,7 @@ import {
   AlertTriangle,
   ArrowDown,
   ArrowUp,
-  Download,
-  FolderOpen,
-  Layers,
-  Package,
-  Plus,
-  Save,
   Trash2,
-  Upload,
 } from "lucide-react";
 import { api } from "../lib/api";
 import {
@@ -147,7 +140,7 @@ export function Rules({
   const addRule = async () => {
     const newRule: Rule = {
       id: crypto.randomUUID(),
-      name: `New Rule ${config.rules.length + 1}`,
+      name: `New rule ${config.rules.length + 1}`,
       color: RULE_COLORS[config.rules.length % RULE_COLORS.length],
       enabled: true,
       match_mode: "all",
@@ -323,42 +316,31 @@ export function Rules({
     <div className="space-y-5 h-full flex flex-col">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight text-zinc-50">
-            Rules
-          </h1>
-          <p className="text-xs text-zinc-400 mt-0.5">
-            Evaluated top to bottom. The first matching rule wins.
-          </p>
-        </div>
+        <h1 className="text-xl font-semibold">Rules</h1>
         <div className="flex items-center gap-2">
           <button
             onClick={openPresets}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 text-xs font-medium transition cursor-pointer"
+            className="btn"
           >
-            <Package className="w-3.5 h-3.5 text-zinc-400" />
             Presets
           </button>
           <button
             onClick={handleExport}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 text-xs font-medium transition cursor-pointer"
+            className="btn"
           >
-            <Download className="w-3.5 h-3.5 text-zinc-400" />
             Export
           </button>
           <button
             onClick={() => setShowImport(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 text-xs font-medium transition cursor-pointer"
+            className="btn"
           >
-            <Upload className="w-3.5 h-3.5 text-zinc-400" />
             Import
           </button>
           <button
             onClick={addRule}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-zinc-950 text-xs font-semibold transition cursor-pointer"
+            className="btn btn-primary"
           >
-            <Plus className="w-3.5 h-3.5" />
-            New Rule
+            New rule
           </button>
         </div>
       </div>
@@ -382,9 +364,9 @@ export function Rules({
       )}
 
       {/* Split Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0">
+      <div className="grid grid-cols-12 gap-5 flex-1 min-h-0">
         {/* Left: Priority List */}
-        <div className="lg:col-span-5 border border-zinc-800/80 rounded-lg bg-zinc-900/40 divide-y divide-zinc-800/70 overflow-y-auto max-h-[calc(100vh-210px)]">
+        <div className="col-span-5 border-y border-zinc-800/80 divide-y divide-zinc-800/70 overflow-y-auto max-h-[calc(100vh-136px)]">
           {config.rules.map((rule, idx) => {
             const active = rule.id === selectedId;
             return (
@@ -397,16 +379,20 @@ export function Rules({
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="text-[11px] font-mono text-zinc-500 w-5 shrink-0">
+                    <span className="text-[12px] tabular-nums text-zinc-500 w-5 shrink-0">
                       {idx + 1}.
                     </span>
                     <span
                       className="w-2.5 h-2.5 rounded-full shrink-0"
                       style={{ backgroundColor: rule.color }}
                     />
-                    <span className="font-medium text-xs text-zinc-100 truncate">
+                    <button
+                      className="font-medium text-xs text-zinc-100 truncate cursor-pointer"
+                      aria-pressed={active}
+                      title={rule.name}
+                    >
                       {rule.name}
-                    </span>
+                    </button>
                   </div>
                   <div
                     className="flex items-center gap-1 shrink-0"
@@ -438,20 +424,20 @@ export function Rules({
                   </div>
                 </div>
                 <div className="mt-1.5 ml-7 flex flex-wrap items-center gap-1.5">
-                  <span className="text-[10px] uppercase tracking-wide text-zinc-400 font-medium">
+                  <span className="text-[12px] capitalize text-zinc-400 font-medium">
                     {rule.action.type.replace("_", " ")}
                   </span>
                   <span className="text-zinc-700">·</span>
                   {rule.conditions.slice(0, 2).map((c, i) => (
                     <span
                       key={i}
-                      className="text-[11px] text-zinc-500 truncate max-w-[180px]"
+                      className="text-[12px] text-zinc-500 truncate max-w-[180px]"
                     >
                       {conditionSummary(c)}
                     </span>
                   ))}
                   {rule.conditions.length > 2 && (
-                    <span className="text-[11px] text-zinc-500">
+                    <span className="text-[12px] text-zinc-500">
                       +{rule.conditions.length - 2}
                     </span>
                   )}
@@ -462,10 +448,9 @@ export function Rules({
         </div>
 
         {/* Right: Rule Editor */}
-        <div className="lg:col-span-7 rounded-lg bg-zinc-900/50 border border-zinc-800/80 p-5 overflow-y-auto max-h-[calc(100vh-210px)]">
+        <div className="col-span-7 border-l border-zinc-800/80 pl-5 overflow-y-auto max-h-[calc(100vh-136px)]">
           {!draft ? (
             <div className="h-full flex flex-col items-center justify-center text-zinc-500 gap-2 py-16">
-              <Layers className="w-6 h-6 opacity-40" />
               <p className="text-xs">Select a rule or create a new one.</p>
             </div>
           ) : (
@@ -517,9 +502,9 @@ export function Rules({
                       }
                       className="bg-zinc-950 border border-zinc-800 rounded-md px-2 py-1 text-xs text-zinc-300 focus:outline-none"
                     >
-                      <option value="all">Match ALL</option>
-                      <option value="any">Match ANY</option>
-                      <option value="none">Match NONE</option>
+                      <option value="all">Match all</option>
+                      <option value="any">Match any</option>
+                      <option value="none">Match none</option>
                     </select>
                   </div>
 
@@ -555,7 +540,7 @@ export function Rules({
                       <div className="flex-1 space-y-1.5">
                         {cond.type === "extension" && (
                           <>
-                            <div className="text-[11px] font-medium text-zinc-400">
+                            <div className="text-[12px] font-medium text-zinc-400">
                               Extensions (space or comma separated)
                             </div>
                             <input
@@ -574,7 +559,7 @@ export function Rules({
 
                         {cond.type === "filename_contains" && (
                           <div className="flex items-center gap-2">
-                            <span className="text-[11px] text-zinc-400 shrink-0">
+                            <span className="text-[12px] text-zinc-400 shrink-0">
                               Contains
                             </span>
                             <input
@@ -588,7 +573,7 @@ export function Rules({
                               }
                               className="flex-1 bg-zinc-900 border border-zinc-800 rounded-md px-2.5 py-1 text-xs text-zinc-200 focus:outline-none"
                             />
-                            <label className="text-[11px] text-zinc-400 inline-flex items-center gap-1">
+                            <label className="text-[12px] text-zinc-400 inline-flex items-center gap-1">
                               <input
                                 type="checkbox"
                                 checked={cond.case_sensitive}
@@ -606,7 +591,7 @@ export function Rules({
 
                         {cond.type === "filename_glob" && (
                           <div className="flex items-center gap-2">
-                            <span className="text-[11px] text-zinc-400 shrink-0">
+                            <span className="text-[12px] text-zinc-400 shrink-0">
                               Glob
                             </span>
                             <input
@@ -625,7 +610,7 @@ export function Rules({
 
                         {cond.type === "filename_regex" && (
                           <div className="flex items-center gap-2">
-                            <span className="text-[11px] text-zinc-400 shrink-0">
+                            <span className="text-[12px] text-zinc-400 shrink-0">
                               Regex
                             </span>
                             <input
@@ -644,7 +629,7 @@ export function Rules({
 
                         {cond.type === "mime_type" && (
                           <>
-                            <div className="text-[11px] text-zinc-400">
+                            <div className="text-[12px] text-zinc-400">
                               MIME prefixes (comma separated, e.g. image/, application/pdf)
                             </div>
                             <input
@@ -664,7 +649,7 @@ export function Rules({
 
                         {cond.type === "file_size" && (
                           <div className="flex items-center gap-2">
-                            <span className="text-[11px] text-zinc-400">Size</span>
+                            <span className="text-[12px] text-zinc-400">Size</span>
                             <select
                               value={cond.operator}
                               onChange={(e) =>
@@ -698,7 +683,7 @@ export function Rules({
 
                         {cond.type === "file_age_days" && (
                           <div className="flex items-center gap-2">
-                            <span className="text-[11px] text-zinc-400">Modified age</span>
+                            <span className="text-[12px] text-zinc-400">Modified age</span>
                             <select
                               value={cond.operator}
                               onChange={(e) =>
@@ -752,7 +737,7 @@ export function Rules({
                       ["move", "Move"],
                       ["copy", "Copy"],
                       ["extract_zip", "Extract ZIP"],
-                      ["trash", "Recycle Bin"],
+                      ["trash", "Recycle"],
                       ["ignore", "Ignore"],
                     ] as const
                   ).map(([type, label]) => (
@@ -792,9 +777,8 @@ export function Rules({
                         />
                         <button
                           onClick={browseDest}
-                          className="px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                          className="btn"
                         >
-                          <FolderOpen className="w-3.5 h-3.5" />
                           Browse
                         </button>
                       </div>
@@ -804,7 +788,7 @@ export function Rules({
                             key={t.token}
                             title={t.desc}
                             onClick={() => appendToken(t.token)}
-                            className="px-2 py-0.5 rounded bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-[11px] font-mono text-zinc-300 hover:text-sky-300 transition cursor-pointer"
+                            className="px-2 py-0.5 rounded bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-[12px] font-mono text-zinc-300 hover:text-sky-300 transition cursor-pointer"
                           >
                             {t.token}
                           </button>
@@ -871,7 +855,7 @@ export function Rules({
                             }
                             className="accent-sky-500"
                           />
-                          Move original .zip to Recycle Bin after extract
+                          Move the original ZIP to the Recycle Bin after extraction
                         </label>
                       </div>
                     )}
@@ -910,21 +894,17 @@ export function Rules({
               <div className="pt-4 border-t border-zinc-800/80 flex items-center justify-between">
                 <button
                   onClick={() => deleteRule(draft.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/25 text-xs font-medium transition cursor-pointer"
+                  className="btn"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
-                  Delete Rule
+                  Delete rule
                 </button>
                 <button
                   onClick={saveDraft}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
-                    dirty
-                      ? "bg-sky-500 hover:bg-sky-400 text-zinc-950"
-                      : "bg-zinc-800 hover:bg-zinc-700 text-zinc-200"
-                  }`}
+                  disabled={!dirty}
+                  className="btn btn-primary"
                 >
-                  <Save className="w-3.5 h-3.5" />
-                  {dirty ? "Save Changes" : "Saved"}
+                  Save changes
                 </button>
               </div>
             </div>
@@ -938,10 +918,7 @@ export function Rules({
           <div className="w-full max-w-xl rounded-xl bg-zinc-900 border border-zinc-800 p-5 space-y-4 shadow-xl">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-semibold text-zinc-100">Rule Presets</h3>
-                <p className="text-xs text-zinc-400">
-                  Add a starter rule pack to the top of your rule list.
-                </p>
+                <h3 className="text-base font-semibold text-zinc-100">Rule presets</h3>
               </div>
               <button
                 onClick={() => setShowPresets(false)}
@@ -958,14 +935,13 @@ export function Rules({
                 >
                   <div>
                     <div className="text-xs font-semibold text-zinc-100">{p.name}</div>
-                    <div className="text-xs text-zinc-400 mt-0.5">{p.description}</div>
-                    <div className="text-[11px] text-zinc-500 mt-1">
+                    <div className="text-[12px] text-zinc-500 mt-1">
                       Rules: {p.rules.map((r) => r.name).join(", ")}
                     </div>
                   </div>
                   <button
                     onClick={() => installPreset(p.id)}
-                    className="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-zinc-950 font-semibold text-xs shrink-0 cursor-pointer"
+                    className="btn btn-primary"
                   >
                     Add
                   </button>
@@ -980,7 +956,7 @@ export function Rules({
       {showImport && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
           <div className="w-full max-w-lg rounded-xl bg-zinc-900 border border-zinc-800 p-5 space-y-4 shadow-xl">
-            <h3 className="text-base font-semibold text-zinc-100">Import Rules JSON</h3>
+            <h3 className="text-base font-semibold text-zinc-100">Import rules</h3>
             <textarea
               value={importText}
               onChange={(e) => setImportText(e.target.value)}
@@ -991,21 +967,21 @@ export function Rules({
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => setShowImport(false)}
-                className="px-3 py-1.5 rounded-lg bg-zinc-800 text-xs text-zinc-300 cursor-pointer"
+                className="btn"
               >
                 Cancel
               </button>
               <button
                 onClick={() => handleImport(false)}
-                className="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 text-xs font-medium cursor-pointer"
+                className="btn"
               >
                 Append
               </button>
               <button
                 onClick={() => handleImport(true)}
-                className="px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-zinc-950 text-xs font-semibold cursor-pointer"
+                className="btn btn-primary"
               >
-                Replace All
+                Replace all
               </button>
             </div>
           </div>

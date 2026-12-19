@@ -1,12 +1,4 @@
 import { useEffect, useState } from "react";
-import {
-  CheckCircle2,
-  FileSearch,
-  Play,
-  RefreshCw,
-  ShieldAlert,
-  XCircle,
-} from "lucide-react";
 import { api } from "../lib/api";
 import { formatBytes, shortPath } from "../lib/format";
 import type { AppConfig, PlannedAction, RuleTestResult } from "../types";
@@ -123,14 +115,7 @@ export function DryRun({
     <div className="space-y-8">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight text-zinc-50">
-            Dry-Run & Rule Tester
-          </h1>
-          <p className="text-xs text-zinc-400 mt-0.5">
-            Preview pending file moves before applying them, or trace a single file through your rules.
-          </p>
-        </div>
+        <h1 className="text-xl font-semibold">Preview</h1>
         <div className="flex items-center gap-2">
           <select
             value={folderFilter}
@@ -140,7 +125,7 @@ export function DryRun({
             }}
             className="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-1.5 text-xs text-zinc-200 focus:outline-none"
           >
-            <option value="all">All Watched Folders</option>
+            <option value="all">All watched folders</option>
             {config.watched_folders.map((f) => (
               <option key={f.id} value={f.id}>
                 {f.name}
@@ -150,24 +135,22 @@ export function DryRun({
           <button
             onClick={() => runPreview()}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-200 cursor-pointer"
+            className="btn"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
             Refresh
           </button>
           <button
             onClick={applySelected}
             disabled={applying || actionableCount === 0}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 disabled:opacity-40 text-zinc-950 text-xs font-semibold transition cursor-pointer"
+            className="btn btn-primary"
           >
-            <Play className="w-3.5 h-3.5 fill-current" />
-            {applying ? "Applying..." : `Apply Selected (${actionableCount})`}
+            {applying ? "Applying..." : `Apply selected (${actionableCount})`}
           </button>
         </div>
       </div>
 
       {/* Preview Table */}
-      <div className="rounded-lg bg-zinc-900/40 border border-zinc-800/80 overflow-hidden">
+      <div className="border-y border-zinc-800 overflow-hidden">
         <div className="px-4 py-2.5 border-b border-zinc-800/80 flex items-center justify-between text-xs text-zinc-400">
           <label className="inline-flex items-center gap-2 cursor-pointer">
             <input
@@ -207,6 +190,7 @@ export function DryRun({
               >
                 <input
                   type="checkbox"
+                  aria-label={p.file_name}
                   checked={selectedIds.has(p.id)}
                   onChange={() => toggleOne(p.id)}
                   className="accent-sky-500 cursor-pointer"
@@ -216,39 +200,39 @@ export function DryRun({
                     <span className="text-xs font-medium text-zinc-100 truncate">
                       {p.file_name}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] text-zinc-300">
+                    <span className="inline-flex items-center gap-1 text-[12px] text-zinc-300">
                       <span
                         className="w-2 h-2 rounded-full"
                         style={{ backgroundColor: p.rule_color }}
                       />
                       {p.rule_name}
                     </span>
-                    <span className="text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 font-medium">
+                    <span className="text-xs text-zinc-400">
                       {p.action_kind.replace("_", " ")}
                     </span>
                     {p.is_exact_duplicate && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 font-medium">
+                      <span className="text-xs text-amber-300">
                         Duplicate
                       </span>
                     )}
                     {p.detected_mime && (
-                      <span className="text-[10px] font-mono text-zinc-500">
+                      <span className="text-[12px] font-mono text-zinc-500">
                         {p.detected_mime}
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] text-zinc-400 mt-0.5 truncate font-mono">
+                  <div className="text-[12px] text-zinc-400 mt-0.5 truncate font-mono">
                     {p.destination_path
                       ? `→ ${shortPath(p.destination_path, 78)}`
                       : p.conflict_note ?? "No destination"}
                   </div>
-                  {p.conflict_note && (
-                    <div className="text-[11px] text-amber-300/90 mt-0.5">
+                  {p.destination_path && p.conflict_note && (
+                    <div className="text-[12px] text-amber-300/90 mt-0.5">
                       {p.conflict_note}
                     </div>
                   )}
                 </div>
-                <span className="text-[11px] text-zinc-500 tabular-nums shrink-0">
+                <span className="text-[12px] text-zinc-500 tabular-nums shrink-0">
                   {formatBytes(p.file_size)}
                 </span>
               </div>
@@ -257,14 +241,9 @@ export function DryRun({
         )}
       </div>
 
-      {/* Rule Tester Sandbox */}
+      {/* Rule tester */}
       <section className="pt-6 border-t border-zinc-800/80 space-y-4">
-        <div>
-          <h2 className="text-sm font-semibold text-zinc-100">Rule Tester</h2>
-          <p className="text-xs text-zinc-500">
-            Inspect how any file matches your rules without moving it.
-          </p>
-        </div>
+        <h2 className="text-sm font-semibold text-zinc-100">Rule tester</h2>
 
         <div className="flex gap-2">
           <input
@@ -275,17 +254,16 @@ export function DryRun({
           />
           <button
             onClick={pickAndTestFile}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-200 cursor-pointer"
+            className="btn"
           >
-            <FileSearch className="w-3.5 h-3.5 text-zinc-400" />
-            Choose File
+            Choose file
           </button>
           <button
             onClick={() => runFileTest()}
             disabled={testing || !testPath.trim()}
-            className="px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 disabled:opacity-40 text-zinc-950 text-xs font-semibold cursor-pointer"
+            className="btn btn-primary"
           >
-            {testing ? "Testing..." : "Test File"}
+            {testing ? "Testing..." : "Test file"}
           </button>
         </div>
 
@@ -296,7 +274,7 @@ export function DryRun({
                 <div className="font-semibold text-zinc-100">
                   {testResult.file.file_name}
                 </div>
-                <div className="text-zinc-500 font-mono text-[11px]">
+                <div className="text-zinc-500 font-mono text-[12px]">
                   {formatBytes(testResult.file.size_bytes)} ·{" "}
                   {testResult.file.extension || "no ext"} ·{" "}
                   <span className="text-zinc-300">
@@ -306,7 +284,6 @@ export function DryRun({
               </div>
               {testResult.ignored_by_pattern ? (
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-300 font-medium">
-                  <ShieldAlert className="w-3.5 h-3.5" />
                   Ignored by {testResult.ignored_by_pattern}
                 </span>
               ) : testResult.matched_plan ? (
@@ -316,7 +293,7 @@ export function DryRun({
                     {testResult.matched_plan.action_kind})
                   </div>
                   {testResult.matched_plan.destination_path && (
-                    <div className="text-zinc-400 font-mono text-[11px]">
+                    <div className="text-zinc-400 font-mono text-[12px]">
                       → {testResult.matched_plan.destination_path}
                     </div>
                   )}
@@ -329,15 +306,11 @@ export function DryRun({
             </div>
 
             {testResult.traces.length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-64 overflow-y-auto">
+              <div className="max-h-64 overflow-y-auto divide-y divide-zinc-800/60">
                 {testResult.traces.map((tr) => (
                   <div
                     key={tr.rule_id}
-                    className={`p-3 rounded-lg border text-xs ${
-                      tr.matched
-                        ? "bg-emerald-500/10 border-emerald-500/35"
-                        : "bg-zinc-900/40 border-zinc-800/80"
-                    }`}
+                    className="py-3 text-xs"
                   >
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="font-medium text-zinc-100 flex items-center gap-1.5">
@@ -347,20 +320,16 @@ export function DryRun({
                         />
                         {tr.rule_name}
                         {!tr.enabled && (
-                          <span className="text-[10px] text-zinc-500">(disabled)</span>
+                          <span className="text-[12px] text-zinc-500">(disabled)</span>
                         )}
                       </span>
-                      {tr.matched ? (
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                      ) : (
-                        <XCircle className="w-3.5 h-3.5 text-zinc-600" />
-                      )}
+                      {tr.matched ? "Matched" : "Not matched"}
                     </div>
                     <div className="space-y-0.5">
                       {tr.conditions.map((c, idx) => (
                         <div
                           key={idx}
-                          className={`text-[11px] flex items-center gap-1.5 ${
+                          className={`text-[12px] flex items-center gap-1.5 ${
                             c.matched ? "text-emerald-300" : "text-zinc-500"
                           }`}
                         >

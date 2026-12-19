@@ -1,10 +1,4 @@
-import {
-  FolderOpen,
-  FolderPlus,
-  ScanSearch,
-  Trash2,
-  Zap,
-} from "lucide-react";
+import { FolderOpen } from "lucide-react";
 import { api } from "../lib/api";
 import type { AppConfig, WatchedFolder } from "../types";
 
@@ -75,204 +69,105 @@ export function WatchedFolders({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight text-zinc-50">
-            Watched Folders
-          </h1>
-          <p className="text-xs text-zinc-400 mt-0.5">
-            Folders monitored for incoming files.
-          </p>
-        </div>
-        <button
-          onClick={addFolder}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-zinc-950 font-semibold text-xs transition cursor-pointer"
-        >
-          <FolderPlus className="w-3.5 h-3.5" />
-          Add Folder
-        </button>
+        <h1 className="text-xl font-semibold">Watched folders</h1>
+        <button onClick={addFolder} className="btn btn-primary">Add folder</button>
       </div>
 
       {config.watched_folders.length === 0 ? (
-        <div className="p-10 rounded-lg border border-dashed border-zinc-800 text-center space-y-3">
-          <p className="text-xs text-zinc-400">No watched folders configured.</p>
-          <button
-            onClick={addFolder}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-zinc-950 font-semibold text-xs cursor-pointer"
-          >
-            <FolderPlus className="w-3.5 h-3.5" />
-            Add Folder
-          </button>
-        </div>
+        <p className="border-t border-zinc-800 py-5 text-xs text-zinc-400">
+          Add a folder to watch for new files.
+        </p>
       ) : (
-        <div className="divide-y divide-zinc-800/80 border-y border-zinc-800/80">
+        <div className="divide-y divide-zinc-800 border-y border-zinc-800">
           {config.watched_folders.map((folder) => (
-            <div
-              key={folder.id}
-              className={`py-5 transition ${folder.enabled ? "" : "opacity-60"}`}
-            >
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div className="flex-1 min-w-[260px] space-y-2">
-                  <div className="flex items-center gap-3">
-                    <label className="relative inline-flex items-center cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={folder.enabled}
-                        onChange={(e) =>
-                          updateFolder(folder.id, { enabled: e.target.checked })
-                        }
-                        className="sr-only peer"
-                      />
-                      <div className="w-8 h-4.5 bg-zinc-700 peer-checked:bg-sky-500 rounded-full after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:after:translate-x-3.5" />
-                    </label>
-                    <input
-                      value={folder.name}
-                      onChange={(e) =>
-                        updateFolder(folder.id, { name: e.target.value })
-                      }
-                      className="bg-transparent text-sm font-semibold text-zinc-100 focus:outline-none focus:bg-zinc-900 px-2 py-0.5 -ml-2 rounded"
-                    />
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <input
-                      value={folder.path}
-                      onChange={(e) =>
-                        updateFolder(folder.id, { path: e.target.value })
-                      }
-                      className="flex-1 bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-1.5 text-xs font-mono text-zinc-300 focus:outline-none focus:border-sky-500"
-                    />
-                    <button
-                      onClick={() => browseFolderPath(folder)}
-                      className="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-200 transition cursor-pointer"
-                    >
-                      Browse
-                    </button>
-                    <button
-                      onClick={() => api.revealInExplorer(folder.path)}
-                      title="Open in Explorer"
-                      className="p-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 transition cursor-pointer"
-                    >
-                      <FolderOpen className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-1.5">
-                  <button
-                    onClick={() => onPreviewFolder(folder.id)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-200 transition cursor-pointer"
-                  >
-                    <ScanSearch className="w-3.5 h-3.5 text-zinc-400" />
-                    Preview
-                  </button>
-                  <button
-                    onClick={() => onSortFolder(folder.id)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-xs font-semibold text-sky-300 transition cursor-pointer"
-                  >
-                    <Zap className="w-3.5 h-3.5" />
-                    Sort Now
-                  </button>
-                  <button
-                    onClick={() => removeFolder(folder.id)}
-                    title="Remove watched folder"
-                    className="p-1.5 rounded-lg hover:bg-rose-500/15 text-zinc-500 hover:text-rose-300 transition cursor-pointer"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+            <section key={folder.id} className="py-5 space-y-3 text-xs">
+              <div className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  aria-label={`Enable ${folder.name}`}
+                  checked={folder.enabled}
+                  onChange={(e) => updateFolder(folder.id, { enabled: e.target.checked })}
+                  className="size-4 accent-sky-500"
+                />
+                <input
+                  value={folder.name}
+                  aria-label="Folder name"
+                  onChange={(e) => updateFolder(folder.id, { name: e.target.value })}
+                  className="min-w-0 flex-1 text-sm font-semibold px-1 py-1 rounded hover:bg-zinc-900 focus:bg-zinc-900"
+                />
+                <button className="btn" onClick={() => onPreviewFolder(folder.id)}>Preview</button>
+                <button className="btn" onClick={() => onSortFolder(folder.id)}>Sort now</button>
+                <button className="px-2 py-1.5 cursor-pointer text-zinc-400 hover:text-rose-300"
+                  title="Stop watching this folder" onClick={() => removeFolder(folder.id)}>
+                  Remove
+                </button>
               </div>
-
-              <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="flex flex-wrap items-center gap-5">
-                  <label className="inline-flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={folder.recursive}
-                      onChange={(e) =>
-                        updateFolder(folder.id, { recursive: e.target.checked })
-                      }
-                      className="accent-sky-500 rounded"
-                    />
-                    Include subfolders
-                  </label>
-                  <label className="inline-flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={folder.sort_existing_on_start}
-                      onChange={(e) =>
-                        updateFolder(folder.id, {
-                          sort_existing_on_start: e.target.checked,
-                        })
-                      }
-                      className="accent-sky-500 rounded"
-                    />
-                    Sort existing files on start
-                  </label>
-                </div>
-
-                <div>
-                  <label className="block text-[11px] text-zinc-500 mb-1">
-                    Folder ignore globs (comma separated)
-                  </label>
-                  <input
-                    value={folder.ignore_patterns.join(", ")}
-                    placeholder="e.g. *.iso, keep_*"
-                    onChange={(e) =>
-                      updateFolder(folder.id, {
-                        ignore_patterns: e.target.value
-                          .split(",")
-                          .map((s) => s.trim())
-                          .filter(Boolean),
-                      })
-                    }
-                    className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs text-zinc-300 focus:outline-none focus:border-sky-500"
-                  />
-                </div>
+              <div className="flex items-center gap-2">
+                <input
+                  aria-label="Folder path"
+                  value={folder.path}
+                  onChange={(e) => updateFolder(folder.id, { path: e.target.value })}
+                  className="flex-1 min-w-0 bg-zinc-900 border border-zinc-800 rounded-md px-3 py-1.5"
+                />
+                <button className="btn" onClick={() => browseFolderPath(folder)}>Browse</button>
+                <button className="btn" onClick={() => api.revealInExplorer(folder.path)} title="Open in Explorer">
+                  <FolderOpen className="size-4" />
+                </button>
               </div>
-
-              <div className="mt-3.5">
-                <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-[11px] text-zinc-500">
-                    Active rules ({folder.rule_ids ? `${folder.rule_ids.length} selected` : "All enabled rules"})
-                  </span>
-                  {folder.rule_ids && (
-                    <button
-                      onClick={() => updateFolder(folder.id, { rule_ids: null })}
-                      className="text-[11px] text-sky-400 hover:text-sky-300 cursor-pointer"
-                    >
-                      Use all rules
-                    </button>
-                  )}
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {config.rules.map((r) => {
-                    const active =
-                      folder.rule_ids === null ||
-                      folder.rule_ids === undefined ||
-                      folder.rule_ids.includes(r.id);
-                    return (
-                      <button
-                        key={r.id}
-                        onClick={() => toggleRuleScope(folder, r.id)}
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium border transition cursor-pointer ${
-                          active
-                            ? "bg-zinc-900 border-zinc-700 text-zinc-200"
-                            : "bg-transparent border-zinc-800/70 text-zinc-500"
-                        }`}
-                      >
-                        <span
-                          className="w-2 h-2 rounded-full"
-                          style={{
-                            backgroundColor: active ? r.color : "#3f3f46",
-                          }}
-                        />
-                        {r.name}
+              <div className="flex flex-wrap gap-x-6 gap-y-2 text-zinc-300">
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" className="accent-sky-500" checked={folder.recursive}
+                    onChange={(e) => updateFolder(folder.id, { recursive: e.target.checked })} />
+                  Include subfolders
+                </label>
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" className="accent-sky-500" checked={folder.sort_existing_on_start}
+                    onChange={(e) => updateFolder(folder.id, { sort_existing_on_start: e.target.checked })} />
+                  Sort existing files on start
+                </label>
+              </div>
+              <details>
+                <summary className="text-zinc-400 hover:text-zinc-100">
+                  {folder.rule_ids ? `${folder.rule_ids.length} rule${folder.rule_ids.length === 1 ? "" : "s"} selected` : "All enabled rules"}
+                  {folder.ignore_patterns.length ? `, ${folder.ignore_patterns.length} ignore pattern${folder.ignore_patterns.length === 1 ? "" : "s"}` : ", no folder exclusions"}
+                </summary>
+                <div className="mt-4 space-y-3">
+                  <div className="flex items-center gap-5">
+                    <h2 className="font-semibold">Rules for this folder</h2>
+                    {folder.rule_ids && (
+                      <button className="text-sky-400 cursor-pointer" onClick={() => updateFolder(folder.id, { rule_ids: null })}>
+                        Use all rules
                       </button>
-                    );
-                  })}
+                    )}
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {config.rules.map((rule) => (
+                      <label key={rule.id} className="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" className="accent-sky-500"
+                          checked={folder.rule_ids?.includes(rule.id) ?? true}
+                          onChange={() => toggleRuleScope(folder, rule.id)} />
+                        <span className="truncate" title={rule.name}>{rule.name}</span>
+                        {!rule.enabled && <span className="text-zinc-400">(disabled)</span>}
+                      </label>
+                    ))}
+                  </div>
+                  <label className="block text-zinc-300">
+                    Ignore files matching these patterns, separated by commas
+                    <input
+                      defaultValue={folder.ignore_patterns.join(", ")}
+                      placeholder="*.iso, keep_*"
+                      onBlur={(e) => {
+                        const patterns = e.target.value.split(",").map((s) => s.trim()).filter(Boolean);
+                        if (patterns.join(",") !== folder.ignore_patterns.join(",")) {
+                          updateFolder(folder.id, { ignore_patterns: patterns });
+                        }
+                      }}
+                      className="block w-full mt-1.5 bg-zinc-900 border border-zinc-800 rounded-md px-3 py-1.5"
+                    />
+                  </label>
                 </div>
-              </div>
-            </div>
+              </details>
+            </section>
           ))}
         </div>
       )}

@@ -29,6 +29,7 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
         return (
           <div
             key={t.id}
+            role={t.variant === "error" ? "alert" : "status"}
             className={`pointer-events-auto flex items-start gap-3 p-3.5 rounded-lg border shadow-lg ${styles}`}
           >
             <Icon className="w-4 h-4 shrink-0 mt-0.5" />
@@ -39,6 +40,7 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
               )}
             </div>
             <button
+              aria-label="Dismiss"
               onClick={() => onDismiss(t.id)}
               className="text-zinc-500 hover:text-zinc-200 transition cursor-pointer"
             >

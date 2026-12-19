@@ -140,7 +140,7 @@ export default function App() {
       setWatcherStatus(ws);
       pushToast(
         "Watcher started",
-        `Monitoring ${ws.watched_count} folder${ws.watched_count === 1 ? "" : "s"} live.`,
+        `Watching ${ws.watched_count} folder${ws.watched_count === 1 ? "" : "s"}.`,
         "success"
       );
     } catch (e) {
@@ -176,10 +176,10 @@ export default function App() {
     try {
       const summary = await api.sortNow(folderId);
       if (summary.succeeded === 0 && summary.skipped === 0 && summary.failed === 0) {
-        pushToast("Already clean", "No matching files found to organize.", "info");
+        pushToast("No files to sort", "No matching files found to organize.", "info");
       } else {
         pushToast(
-          "Sort Complete",
+          "Sort complete",
           `${summary.succeeded} organized · ${summary.skipped} skipped · ${summary.failed} failed`,
           summary.failed > 0 ? "warning" : "success"
         );
@@ -206,7 +206,7 @@ export default function App() {
     try {
       const res = await api.undoBatch(batchId);
       pushToast(
-        `Restored ${res.restored} file(s)`,
+        `Restored ${res.restored} file${res.restored === 1 ? "" : "s"}`,
         res.failed > 0 ? `${res.failed} could not be restored` : undefined,
         res.failed > 0 ? "warning" : "success"
       );
@@ -233,7 +233,6 @@ export default function App() {
           setActiveTab(tab);
         }}
         watcherStatus={watcherStatus}
-        rulesCount={config.rules.length}
         foldersCount={config.watched_folders.filter((f) => f.enabled).length}
         conflictsCount={conflicts.length}
         sortingBusy={sortingBusy}
@@ -244,7 +243,7 @@ export default function App() {
         onSortNow={() => handleSortNow()}
       />
 
-      <main className="flex-1 overflow-y-auto bg-zinc-950 p-7">
+      <main key={activeTab} className="min-w-0 flex-1 overflow-y-auto bg-zinc-950 p-7">
         <div className="max-w-6xl mx-auto">
           {activeTab === "dashboard" && (
             <Dashboard
