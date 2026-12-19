@@ -6,12 +6,6 @@
 
 **Automatic, rule-driven file organization for Windows — built with a native Rust engine, BLAKE3 deduplication, dry-run previews, and instant batch undo.**
 
-[![Release](https://img.shields.io/github/v/release/SulkBash/File-Sorter-Pro?style=flat-square&color=0ea5e9&label=release)](https://github.com/SulkBash/File-Sorter-Pro/releases/latest)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-2b3b55?style=flat-square)](#download--install)
-[![Stack](https://img.shields.io/badge/built%20with-Tauri%20v2%20%C2%B7%20Rust%20%C2%B7%20React-2a7b88?style=flat-square)](#architecture--safety)
-[![CI](https://img.shields.io/github/actions/workflow/status/SulkBash/File-Sorter-Pro/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/SulkBash/File-Sorter-Pro/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-MIT-4c6280?style=flat-square)](LICENSE)
-
 [Why File Sorter Pro](#why-file-sorter-pro) · [Interface Tour](#interface-tour) · [Download](#download--install) · [Rule Engine & Templates](#rule-engine--templates) · [Architecture](#architecture--safety) · [Build from Source](#build-from-source)
 
 <br />
