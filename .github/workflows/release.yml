@@ -1,0 +1,65 @@
+name: Release Windows Installer
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Run Rust tests & Clippy before release
+        working-directory: src-tauri
+        run: |
+          cargo test
+          cargo clippy --all-targets -- -D warnings
+
+      - name: Build Windows NSIS installer & publish GitHub Release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: "File Sorter Pro v__VERSION__"
+          releaseBody: |
+            ## File Sorter Pro v__VERSION__
+
+            Download and run the `-setup.exe` installer below to install **File Sorter Pro** on Windows 10/11 with Start Menu integration, native notifications, and clean uninstall support.
+
+            ### What's Included
+            - Native **Rust + Tauri v2** file organization engine (~2.6 MB installer)
+            - Multi-folder live filesystem watching with browser-safe download stability checks
+            - Composable Rule Studio (Extensions, Globs, Regex, Size, Age, Magic-Byte MIME) + dynamic path & rename templates
+            - **BLAKE3** content deduplication, safe ZIP auto-extraction, Interactive Dry-Run Preview & Rule Tester
+            - Persistent **SQLite** history with single-file and full-batch Undo (plus 15-second Undo Cooldown Guard)
+            - Windows 11 Mica backdrop, Dark/Light/System themes, System Tray controls, and optional autostart
+          releaseDraft: false
+          prerelease: false
+          args: --bundles nsis

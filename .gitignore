@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Frontend build
+dist/
+
+# Rust / Tauri build
+src-tauri/target/
+src-tauri/gen/
+
+# Legacy v1 local archive & leftover assets
+legacy/
+/icon.ico
+/logo_small.png
+
+# Logs & OS clutter
+*.log
+.DS_Store
+Thumbs.db

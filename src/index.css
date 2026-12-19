@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  /* Crisp Light Theme token remap for Tailwind CSS v4 */
+  html.light {
+    color-scheme: light;
+    --color-zinc-950: #f3f6fb;
+    --color-zinc-900: #ffffff;
+    --color-zinc-800: #e2e8f0;
+    --color-zinc-700: #cbd5e1;
+    --color-zinc-600: #94a3b8;
+    --color-zinc-500: #64748b;
+    --color-zinc-400: #475569;
+    --color-zinc-300: #334155;
+    --color-zinc-200: #1e293b;
+    --color-zinc-100: #0f172a;
+    --color-zinc-50: #020617;
+
+    /* High-contrast semantic accents for light surfaces */
+    --color-sky-300: #0284c7;
+    --color-sky-400: #0369a1;
+    --color-sky-500: #0284c7;
+    --color-sky-950: #e0f2fe;
+    --color-cyan-400: #0891b2;
+    --color-indigo-300: #4f46e5;
+    --color-indigo-400: #4338ca;
+    --color-emerald-300: #059669;
+    --color-emerald-400: #047857;
+    --color-amber-200: #92400e;
+    --color-amber-300: #b45309;
+    --color-amber-400: #d97706;
+    --color-rose-300: #e11d48;
+    --color-rose-400: #be123c;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(113, 113, 122, 0.4) transparent;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, sans-serif;
+    overflow: hidden;
+    background-color: var(--color-zinc-950);
+    color: var(--color-zinc-100);
+  }
+
+  /* Subtle translucency when Windows 11 Mica glass backdrop is active */
+  html.mica-active,
+  html.mica-active body {
+    background-color: transparent !important;
+  }
+
+  html.mica-active .app-shell {
+    background-color: rgba(9, 9, 11, 0.72) !important;
+  }
+
+  html.light.mica-active .app-shell {
+    background-color: rgba(243, 246, 251, 0.78) !important;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.55);
+}
